@@ -2433,7 +2433,8 @@ read_tar(cups_file_t *fp,		// I - Archive to read
 
     if ((memcmp(record.header.magic, TAR_MAGIC, 6) ||
 	 memcmp(record.header.version, TAR_VERSION, 2)) &&
-	memcmp(record.header.magic, TAR_OLDGNU_MAGIC, 8))
+	(memcmp(record.header.magic, TAR_OLDGNU_MAGIC, 6) ||
+	 memcmp(record.header.version, TAR_OLDGNU_MAGIC + 6, 2)))
     {
       if (record.header.magic[0] ||
           memcmp(record.header.magic, record.header.magic + 1, 5))
